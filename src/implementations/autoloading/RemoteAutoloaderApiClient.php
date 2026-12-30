@@ -345,7 +345,7 @@ class RemoteAutoloaderApiClient implements
 	 }
 	return $this->ApiManager;
      }	
-    public function withTransport(string $schema, array | \callable | \Closure $handler){
+    public function withTransport(string $schema, array | callable | \Closure $handler){
         $this->_TRANSPORTS[$schema] = $handler;
     }			
 
