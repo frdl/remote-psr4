@@ -66,7 +66,7 @@ if (!\interface_exists(CodebaseInterface::class, false)) {
    public function getServiceEndpointNames() : array;	  	 	 	 
    public function setServiceEndpoints(array $serviceEndpoints) : CodebaseInterface;	 
    public function setServiceEndpoint(string $serviceEndpointName,
-									 string|\Closure|\callable $baseUrl, 
+									 string|\Closure|callable $baseUrl, 
 									 ?string $channel = self::ALL_CHANNELS) : CodebaseInterface;
  }
 } 
