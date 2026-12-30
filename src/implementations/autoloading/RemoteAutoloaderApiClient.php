@@ -375,7 +375,7 @@ class RemoteAutoloaderApiClient implements
 	return $this;
     }
 	
-    public function withAfterMiddleware(callable | \closure | string $condition, \callable | \closure $filter){
+    public function withAfterMiddleware(callable | \closure | string $condition, callable | \closure $filter){
 	    $this->afterMiddlewares[]= [$condition, $filter];	   
 	return $this;
     }
