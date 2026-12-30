@@ -365,17 +365,17 @@ class RemoteAutoloaderApiClient implements
        $this->userAgent = $userAgent;
     }		
 	//$urlRewriterMiddlewares
-    public function withUrlRewriterMiddleware( \callable | \closure $Middleware){
+    public function withUrlRewriterMiddleware( callable | \closure $Middleware){
 	    $this->urlRewriterMiddlewares[]= $Middleware;	   
 	return $this;
     }
 		
-    public function withBeforeMiddleware( \callable | \closure $Middleware){
+    public function withBeforeMiddleware( callable | \closure $Middleware){
 	    $this->beforeMiddlewares[]= $Middleware;	   
 	return $this;
     }
 	
-    public function withAfterMiddleware(\callable | \closure | string $condition, \callable | \closure $filter){
+    public function withAfterMiddleware(callable | \closure | string $condition, \callable | \closure $filter){
 	    $this->afterMiddlewares[]= [$condition, $filter];	   
 	return $this;
     }
