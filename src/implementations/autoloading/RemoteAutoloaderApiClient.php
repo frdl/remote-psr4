@@ -1735,7 +1735,7 @@ PHPCODE;
 	$transport = new \stdclass;    
         $transport->context  = stream_context_create($httpOptions);
         $transport->body = @file_get_contents($url, false, $transport->context);	
-	  $transport->headers = array_merge([], isset($http_response_header) && is_array($http_response_header) ? $http_response_header : []);
+	  $transport->headers = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : array_merge([], isset($http_response_header) && is_array($http_response_header) ? $http_response_header : []);
 	    if(isset($transport->headers[0])){	 
 		  preg_match('{HTTP\/\S*\s(\d{3})}', $transport->headers[0], $match);		
 		  $transport->status = (isset($match[1])) ? $match[1] : (\is_string($transport->body) ? '200' : '404');
@@ -1811,7 +1811,7 @@ PHPCODE;
         return \implode( null, $fully_parsed_url_array );
     }		
 		
-    public function transport(string $url, string $method = 'GET', array $headers = null, array $options = null, array $httpOpts= null){
+    public function transport(string $url, string $method = 'GET', ?array $headers = null, ?array $options = null, ?array $httpOpts= null){
 
               if(!is_string($this->userAgent)){
 		   $userAgent = 'Webfan/Fusio-Plugin-0.0.1'
